@@ -1,7 +1,0 @@
-[
-  {"consulta": "Quiero cambiar el talle de la remera que compré, ¿cómo lo hago?", "id_pedido": "TS-004521"},
-  {"consulta": "Quiero devolver el pedido TS-004521 porque llegó roto.", "id_pedido": "TS-004521"},
-  {"consulta": "¿Dónde está mi pedido? Lo compré hace una semana.", "id_pedido": "TS-004521"},
-  {"consulta": "eh, lo que llegó mal no sé si es el de la caja, o el otro, no entiendo", "id_pedido": null},
-  {"consulta": "¿Cuál es la capital de Francia?", "id_pedido": null}
-]
