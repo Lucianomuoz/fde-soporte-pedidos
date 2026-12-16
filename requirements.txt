@@ -1,3 +1,0 @@
-groq
-pydantic
-python-dotenv
