@@ -33,7 +33,7 @@ USUARIOS = {"ana": "atencion", "sergio": "supervisor"}
 CONFIGS = {"A": {"estrategia": "fijo", "tamano": 200},       # fragmentos chicos
            "B": {"estrategia": "seccion", "tamano": 800}}    # un fragmento por sección
 CONFIG_ELEGIDA = "B"   # cambiar según el resultado de "medir"
-UMBRAL = 0.80          # similitud mínima; calibrar con "medir"
+UMBRAL = 0.83          # calibrado con "medir": entre las preguntas sin respuesta y las respondibles
 K = 3
 RRF_K = 60
 
@@ -213,14 +213,20 @@ def responder(entrada: Entrada, usuario: str = "ana", col=None) -> dict:
 def comparar() -> None:
     """Consultas donde se ve la diferencia entre búsqueda vectorial e híbrida."""
     col = coleccion()
-    casos = ["REM-1012", "REM-1021", "BUZ-2004", "BUZ-2040", "ZAP-3301", "ZAP-3310",
-             "EXC-07", "DEMORA15", "avenida Colón 450"]
+    casos = ["DEV-4012", "DEV-4021", "DEV-4102", "DEV-4120", "DEV-4201", "DEV-4210",
+             "ZAP-3301", "EXC-07"]
+    ganadas = []
     for q in casos:
         print(f"\n### {q}")
+        ok = {}
         for modo in ("vectorial", "hibrida"):
             top = buscar(q, "sergio", k=1, modo=modo, col=col)[0]
-            ok = "ACIERTA" if q.lower() in top["texto"].lower() else "FALLA"
-            print(f"  {modo:<10} {ok:<8} {top['fragmento_id']}: {top['texto'][:70]}")
+            ok[modo] = q.lower() in top["texto"].lower()
+            estado = "ACIERTA" if ok[modo] else "FALLA"
+            print(f"  {modo:<10} {estado:<8} {top['fragmento_id']}: {top['texto'][:60]}")
+        if ok["hibrida"] and not ok["vectorial"]:
+            ganadas.append(q)
+    print(f"\nLa híbrida acierta y la vectorial falla en {len(ganadas)} casos: {', '.join(ganadas) or '-'}")
 
 
 def medir() -> None:
