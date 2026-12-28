@@ -38,3 +38,16 @@ python src/motor.py "Quiero cambiar el talle de mi remera." --id TS-004521 --pro
 - `prompts/sistema_clasificacion.txt`: prompt de sistema (versión 1, 09/12/2026)
 - `prompts/prompt_malo.txt`: solo para demostrar el manejo de errores
 - `consultas.json`: consultas de medición
+
+## PE3: RAG con permisos y búsqueda híbrida
+
+```bash
+python src/rag.py ingestar
+python tests/test_permisos.py
+python src/rag.py comparar
+python src/rag.py medir
+python src/rag.py preguntar "¿Cuántos días tengo para cambiar el talle?" --usuario ana
+```
+
+Usuarios de prueba: ana (atención), sergio (supervisor).
+Los documentos de `documentos/` son ficticios.

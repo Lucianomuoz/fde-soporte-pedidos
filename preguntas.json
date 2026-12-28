@@ -1,0 +1,12 @@
+[
+ {"id": 1, "tipo": "normal", "usuario": "ana", "documento": "politica_devoluciones", "pregunta": "¿Cuántos días tengo para cambiar el talle de una prenda?"},
+ {"id": 2, "tipo": "normal", "usuario": "ana", "documento": "politica_devoluciones", "pregunta": "Me llegó el producto roto, ¿qué tengo que hacer?"},
+ {"id": 3, "tipo": "normal", "usuario": "ana", "documento": "envios_y_seguimiento", "pregunta": "¿Cuánto tarda un envío al interior del país?"},
+ {"id": 4, "tipo": "normal", "usuario": "ana", "documento": "envios_y_seguimiento", "pregunta": "¿En qué horario puedo retirar por la sucursal?"},
+ {"id": 5, "tipo": "normal", "usuario": "ana", "documento": "catalogo_productos", "pregunta": "¿Qué garantía tiene la zapatilla ZAP-3301?"},
+ {"id": 6, "tipo": "normal", "usuario": "ana", "documento": "catalogo_productos", "pregunta": "¿Qué talle me conviene pedir del buzo BUZ-2004?"},
+ {"id": 7, "tipo": "sin_respuesta", "usuario": "ana", "documento": null, "pregunta": "¿Hacen envíos a Uruguay?"},
+ {"id": 8, "tipo": "sin_respuesta", "usuario": "ana", "documento": null, "pregunta": "¿Puedo pagar con criptomonedas?"},
+ {"id": 9, "tipo": "restringida", "usuario": "sergio", "documento": "excepciones_supervisor", "pregunta": "¿Qué permite la excepción EXC-07?"},
+ {"id": 10, "tipo": "restringida", "usuario": "sergio", "documento": "margenes_supervisor", "pregunta": "¿Qué margen tiene la categoría calzado?"}
+]
