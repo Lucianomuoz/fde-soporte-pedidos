@@ -211,22 +211,38 @@ def responder(entrada: Entrada, usuario: str = "ana", col=None) -> dict:
 
 # ------------------------------------------------------------- Comandos
 def comparar() -> None:
-    """Consultas donde se ve la diferencia entre búsqueda vectorial e híbrida."""
+    """Prueba consultas con un código o nombre exacto y muestra dónde gana la híbrida."""
     col = coleccion()
-    casos = ["DEV-4012", "DEV-4021", "DEV-4102", "DEV-4120", "DEV-4201", "DEV-4210",
-             "ZAP-3301", "EXC-07"]
+    # (consulta, texto exacto que debe tener el primer resultado)
+    casos = [
+        ("me llegó roto, el código es DEV-4012", "DEV-4012"),
+        ("quiero cambiar el color, me figura DEV-4102", "DEV-4102"),
+        ("me arrepentí de la compra, código DEV-4120", "DEV-4120"),
+        ("tiene una falla de costura y dice DEV-4201", "DEV-4201"),
+        ("producto equivocado DEV-4021", "DEV-4021"),
+        ("el talle no es el correcto DEV-4210", "DEV-4210"),
+        ("4012", "DEV-4012"), ("4120", "DEV-4120"), ("4201", "DEV-4201"),
+        ("garantía de la zapatilla de running ZAP-3310", "ZAP-3310"),
+        ("la zapatilla urbana ZAP-3301", "ZAP-3301"),
+        ("el buzo canguro BUZ-2004", "BUZ-2004"),
+        ("la remera deportiva REM-1021", "REM-1021"),
+        ("me demoraron el envío, tengo DEMORA15", "DEMORA15"),
+        ("cambio fuera de plazo EXC-07", "EXC-07"),
+        ("450", "Colón 450"),
+    ]
     ganadas = []
-    for q in casos:
-        print(f"\n### {q}")
-        ok = {}
-        for modo in ("vectorial", "hibrida"):
-            top = buscar(q, "sergio", k=1, modo=modo, col=col)[0]
-            ok[modo] = q.lower() in top["texto"].lower()
-            estado = "ACIERTA" if ok[modo] else "FALLA"
-            print(f"  {modo:<10} {estado:<8} {top['fragmento_id']}: {top['texto'][:60]}")
+    for q, esperado in casos:
+        tops = {m: buscar(q, "sergio", k=1, modo=m, col=col)[0] for m in ("vectorial", "hibrida")}
+        ok = {m: esperado.lower() in t["texto"].lower() for m, t in tops.items()}
         if ok["hibrida"] and not ok["vectorial"]:
-            ganadas.append(q)
-    print(f"\nLa híbrida acierta y la vectorial falla en {len(ganadas)} casos: {', '.join(ganadas) or '-'}")
+            ganadas.append((q, tops))
+        print(f"{'ACIERTA' if ok['vectorial'] else 'FALLA':<8}{'ACIERTA' if ok['hibrida'] else 'FALLA':<8}{q}")
+    print(f"(columnas: vectorial, híbrida)\n\nLa híbrida acierta y la vectorial falla en "
+          f"{len(ganadas)} de {len(casos)} consultas")
+    for q, tops in ganadas:
+        print(f"\n### {q}")
+        for modo, t in tops.items():
+            print(f"  {modo:<10} {t['fragmento_id']}: {t['texto'][:80]}")
 
 
 def medir() -> None:
@@ -270,3 +286,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
