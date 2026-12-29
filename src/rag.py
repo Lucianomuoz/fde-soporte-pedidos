@@ -121,7 +121,13 @@ def coleccion(config: str = CONFIG_ELEGIDA):
 
 # ------------------------------------------------------------- Búsqueda
 def tokenizar(texto: str) -> list[str]:
-    return re.findall(r"[a-záéíóúñü0-9]+(?:-[a-záéíóúñü0-9]+)*", texto.lower())  # ZAP-3301 es un término
+    """Un código como DEV-4201 cuenta entero y también por partes, para encontrar "4201"."""
+    terminos = []
+    for t in re.findall(r"[a-záéíóúñü0-9]+(?:-[a-záéíóúñü0-9]+)*", texto.lower()):
+        terminos.append(t)
+        if "-" in t:
+            terminos += t.split("-")
+    return terminos
 
 
 def bm25(consulta: str, docs: dict[str, str], k1=1.5, b=0.75) -> list[str]:
@@ -286,4 +292,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
